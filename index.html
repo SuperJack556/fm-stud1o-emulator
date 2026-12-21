@@ -78,6 +78,15 @@ kbd { font: 600 11px ui-monospace, Menlo, monospace; border: 1px solid var(--rul
 footer { margin-top: 12px; font-size: 12px; }
 footer nav a { margin: 0 6px; }
 footer small { font-size: 11px; opacity: .8; }
+.install { margin: 16px 0 0; text-align: center; }
+.install button { font: inherit; font-size: 13px; padding: 8px 20px; background: #2a2a2d; color: #d6d6d8;
+                  border: 1px solid #5a5a5e; cursor: pointer; border-radius: 6px; }
+.install button:hover:not(:disabled) { background: #3a3a3e; color: #fff; }
+.install button:disabled { opacity: .4; cursor: not-allowed; }
+.install button.active { background: #1a3a1a; border-color: #5fe08a; color: #5fe08a; }
+.install button.error  { background: #3a1a1a; border-color: #ff453a; color: #ff453a; }
+#install-log { margin: 8px auto 0; max-width: 600px; font: 12px/1.5 ui-monospace, monospace;
+               color: var(--dim); text-align: left; white-space: pre-wrap; }
 </style>
 </head>
 <body>
@@ -89,6 +98,11 @@ footer small { font-size: 11px; opacity: .8; }
 </div>
 
 <p class="reset"><button id="factory" type="button" title="Erase the emulator's saved flash (projects, presets, settings) and start again from the factory state with the demo">Factory reset</button></p>
+
+<div class="install">
+  <button id="install-btn" type="button">Install to FM-1</button>
+  <div id="install-log" hidden></div>
+</div>
 
 <p class="cpu" id="cpu" hidden>
   CPU (device estimate) <meter id="cpumeter" min="0" max="100" low="70" high="85" optimum="0" value="0"></meter>
@@ -122,7 +136,7 @@ footer small { font-size: 11px; opacity: .8; }
 <footer>
   <small class="version">v0.1 (preview)</small><br>
   FM Stud1o, based on Felucca by Leo Kuroshita, Hügelton Instruments · <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a> · browser build after charlesvestal's <a href="https://github.com/charlesvestal/fm1-x0x">X0X</a> · DotGothic16 font, <a href="fonts/OFL.txt">SIL OFL 1.1</a><br>
-  <nav><a href="../installer/">Install</a><a href="../editor/">Editor</a><a href="https://github.com/hugelton/Felucca">Source</a></nav>
+  <nav><a href="installer/">Install to FM-1</a><a href="https://github.com/hugelton/Felucca">Source</a></nav>
   <small>M-VAVE and FM-1 are trademarks of their respective owners. Felucca is not affiliated with or endorsed by them.</small>
 </footer>
 </main>
@@ -624,6 +638,11 @@ async function switchOn() {
 }
 document.getElementById("go").addEventListener("click", switchOn);
 document.addEventListener("visibilitychange", () => send({ type: "visible", on: !document.hidden }));
+
+// Install button opens the installer page
+document.getElementById("install-btn").addEventListener("click", () => {
+  window.location.href = "installer/";
+});
 </script>
 </body>
 </html>
